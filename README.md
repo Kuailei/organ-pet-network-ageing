@@ -27,54 +27,6 @@ No data are included. Patient-derived images and tables cannot be shared (see Da
 09_supplementary/                  9.1_supplementary_items
 ```
 
-## Paths in the code
-
-The scripts were run on one server and refer to each other and to their run folders by absolute paths under the analysis root `/mnt/HDD_1/HDD2_users/hanfei/age` (GTEx and histology under `/mnt/HDD_1/HDD2_users/hanfei`). The paths are set in the shared modules:
-- `*_common.py`
-- `f3common.py`
-- `sstyle.py`
-- `se_common.py`
-- `fig5_style.py`
-- the driver scripts `run_all.sh`
-
-Python modules import each other across sub-folders. For example, `spatial_k4000.py` is imported in steps 2–7, and `organ_aging_common.py`, `organ_vulnerability.py`, `coaging.py` and `age_effects.py` are imported in steps 4–6.
-
-To run the code elsewhere:
-1. Change the root in those modules.
-2. Make each original code folder in the table below resolve to its sub-folder here, for example with symbolic links, or by putting the sub-folders on `PYTHONPATH`.
-3. Point the data paths to local copies.
-
-| Original code folder (below the analysis root) | Sub-folder here |
-|---|---|
-| `age_pet_connectomes/` | 1.1, 1.2, 2.1, 4.1, 5.1, 5.2 |
-| `age2_pet_connectomes/` | 2.2 |
-| `R1_test_retest/code/` | 2.3 |
-| `anzhen_hf_122/scripts/`, `figure5_bmi_hf/code/` (network build) | 2.4 |
-| `figure5_bmi_hf/amendment2_reseg/code/` | 2.5 |
-| `figure5_bmi_hf/nicms/code/` | 2.6 (01–04), 8.4 (05–06) |
-| `R3_global_scale_check/code/` | 3.1 |
-| `R3_global_scale_check/R3b_common_factor/code/` | 3.2 |
-| `R5_obesity_direction/code/` | 4.2 |
-| `sensitivity_extreme_scans/code/` | 4.3 |
-| `sensitivity_extreme_scans/figures_final/code/` | 4.4, 5.3 |
-| `R7_metric_benchmark/code/` | 6.1 |
-| `R8_fat_mediation/code/` | 6.2 |
-| `R9_prediction/code/` | 6.3 |
-| `figure3_final/panel_a/code/` | 6.4 |
-| `figure3_final/code/` | 6.5 |
-| `organ_distribution_age/code/` | 7.1 |
-| `R10_blood_pool/code/` | 7.2 |
-| `../GTEx_v8/scripts/` | 7.3 |
-| `../基因关联/muscle/code/`, `../基因关联/spleen/code/` | 7.4, 7.5 |
-| `figure4_final/code/` | 7.6 |
-| `figure5_bmi_hf/code/` (Figure 5) | 8.1, 8.7 |
-| `figure5_bmi_hf/metabolic_upstream/code/` | 8.2 |
-| `figure5_bmi_hf/hf_ageing_branches/code/` | 8.3 |
-| `figure5_bmi_hf/within_age_direction/code/` | 8.5 |
-| `figure5_bmi_hf/two_burden_bnp/code/` | 8.6 |
-| `supplementary/code/` | 9.1 |
-
-Sub-folders inside a sub-folder (`R5/` in 4.3, 6.1 and 6.2; `frozen_r7/` in 6.3) are part of that code folder and keep their names because the code refers to them.
 Each analysis writes into a run folder named by a hash of its configuration (`runs/<hash>/`). That folder holds `config.json`, logs and `complete.json` (SHA-256 of code, inputs and outputs). Random seeds are fixed in these configurations.
 
 ## Software
