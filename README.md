@@ -86,3 +86,7 @@ The energy distance between the weighted SUV distributions of two organs gives W
 ## Segmentation
 
 Organs and tissues were segmented with TotalSegmentator, and in PET/MRI the MR was registered to the PET with ANTs, as described in Methods. The code starts from the PET image and the label maps on the PET grid. The re-segmentation scripts for HFrEF and NICMS (`02_totalseg*.sh`) are included because they belong to those cohorts' network builds.
+
+## License
+
+MIT (see `LICENSE`). The license covers the code in this repository only, not the cohort data or third-party resources (GTEx, the skeletal muscle atlas, TotalSegmentator).
