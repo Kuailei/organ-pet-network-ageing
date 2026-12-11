@@ -45,10 +45,10 @@ ORGANS = ["brain", "spleen", "kidney", "liver", "stomach", "pancreas", "adrenal_
 LABEL = {"brain": "Brain", "spleen": "Spleen", "kidney": "Kidney", "liver": "Liver",
          "stomach": "Stomach", "pancreas": "Pancreas", "adrenal_glands": "Adrenal glands",
          "lung": "Lung", "thyroid_gland": "Thyroid", "intestine": "Intestine",
-         "heart": "Heart", "subcutaneous_fat": "Subcutaneous fat", "torso_fat": "Torso fat",
+         "heart": "Heart", "subcutaneous_fat": "SAT", "torso_fat": "VAT",
          "skeletal_muscle": "Skeletal muscle", "vertebrae": "Vertebrae"}
-SHORT = dict(LABEL, adrenal_glands="Adrenal", subcutaneous_fat="SC fat",
-             skeletal_muscle="Muscle", torso_fat="Torso fat")
+SHORT = dict(LABEL, adrenal_glands="Adrenal", subcutaneous_fat="SAT",
+             skeletal_muscle="Muscle", torso_fat="VAT")
 ALIAS = {"adrenal_gland": "adrenal_glands", "adrenals": "adrenal_glands",
          "kidneys": "kidney", "thyroid": "thyroid_gland", "muscle": "skeletal_muscle",
          "visceral_fat": "torso_fat", "subcutaneous_adipose": "subcutaneous_fat"}

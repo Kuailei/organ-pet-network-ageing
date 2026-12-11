@@ -34,7 +34,7 @@ SET_COL = {'P0': RED, 'P1': MUTED, 'P2': INK, 'P3': RED, 'P4': '#B87814'}
 BAND_COL = {'low': '#D8B365', 'mid': '#C7C7C7', 'high': '#6F6F6F'}
 LABEL = {'brain': 'Brain', 'spleen': 'Spleen', 'kidney': 'Kidney', 'liver': 'Liver', 'stomach': 'Stomach', 'pancreas': 'Pancreas',
          'adrenal_glands': 'Adrenal glands', 'lung': 'Lung', 'thyroid_gland': 'Thyroid', 'intestine': 'Intestine', 'heart': 'Heart',
-         'subcutaneous_fat': 'Subcutaneous fat', 'torso_fat': 'Torso fat', 'skeletal_muscle': 'Skeletal muscle', 'vertebrae': 'Vertebrae'}
+         'subcutaneous_fat': 'SAT', 'torso_fat': 'VAT', 'skeletal_muscle': 'Skeletal muscle', 'vertebrae': 'Vertebrae'}
 KEY6 = ['pancreas__skeletal_muscle', 'skeletal_muscle__vertebrae', 'pancreas__subcutaneous_fat', 'pancreas__torso_fat',
         'spleen__pancreas', 'spleen__vertebrae']
 CONV4, DIV2 = KEY6[:4], KEY6[4:]

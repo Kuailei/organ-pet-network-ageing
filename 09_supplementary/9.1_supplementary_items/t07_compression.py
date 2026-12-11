@@ -1,4 +1,4 @@
-"""Supplementary Table 12. Fidelity of the K = 4,000 compression by node (pilot, PET/MRI; companion of Supplementary Fig. 8).
+"""Supplementary Table 13 (S12 until 2026-12-09). Fidelity of the K = 4,000 compression by node (pilot, PET/MRI; companion of Supplementary Fig. 8).
 
 Reads the pilot run age_pet_connectomes/spatial_compression_results/pilot_f9a6df635d79 (69 completed participants:
 50 calibration, 19 validation). Organ errors compare the weighted compressed points with all voxels of the same organ
@@ -40,7 +40,7 @@ for r in ORGANS:
     row['Met organ criteria, % of participants'] = f'{100 * g.organ_pass.mean():.0f}'
     rows.append(row)
 t = pd.DataFrame(rows)
-t.to_csv(TAB / 'Table_S12.csv', index=False)
+t.to_csv(TAB / 'Table_S13.csv', index=False)
 
 # network-level numbers quoted in the table note (checked against the Supplementary Fig. 8 output)
 nw = pd.read_csv(CHK / 'sfig8_numbers.csv').set_index(['split', 'K']).xs(K, level='K')

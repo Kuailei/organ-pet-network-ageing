@@ -1,4 +1,4 @@
-"""Supplementary Tables 2–4 (formerly 2A–C). Organ-specific attribution of the fat-related age effects.
+"""Supplementary Tables 3–5 (formerly 2A–C; S2–S4 until 2026-12-09). Organ-specific attribution of the fat-related age effects.
 
 A: proportion of the edge age effect explained by organ fat (R8 run cfedae007c14; no refit here).
 B/C: partial Spearman correlations adjusted for age, sex and BMI (PET/MRI, Dixon fat fraction, one-voxel erosion).
@@ -98,8 +98,8 @@ for e in pedges:
                'n': n, 'Partial ρ with skeletal muscle Dixon FF': round(r, 3), 'P': fmt_p(p), 'P_numeric': p})
 tC = pd.DataFrame(tC)
 
-tA.to_csv(TAB / 'Table_S2.csv', index=False)
-tB.drop(columns='P_numeric').to_csv(TAB / 'Table_S3.csv', index=False)
-tC.drop(columns='P_numeric').to_csv(TAB / 'Table_S4.csv', index=False)
+tA.to_csv(TAB / 'Table_S3.csv', index=False)
+tB.drop(columns='P_numeric').to_csv(TAB / 'Table_S4.csv', index=False)
+tC.drop(columns='P_numeric').to_csv(TAB / 'Table_S5.csv', index=False)
 pd.set_option('display.width', 250); pd.set_option('display.max_columns', 20)
 print(tA.to_string()); print(tB.drop(columns='P_numeric').to_string()); print(tC.drop(columns='P_numeric').to_string())

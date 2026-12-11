@@ -44,7 +44,7 @@ Q = np.arange(5, 96, 5)
 XMAX = 2.0
 NAMES = {'adrenal_glands': 'Adrenal glands', 'brain': 'Brain', 'heart': 'Heart', 'intestine': 'Intestine', 'kidney': 'Kidney',
          'liver': 'Liver', 'lung': 'Lung', 'pancreas': 'Pancreas', 'skeletal_muscle': 'Skeletal muscle', 'spleen': 'Spleen',
-         'stomach': 'Stomach', 'subcutaneous_fat': 'Subcutaneous fat', 'thyroid_gland': 'Thyroid', 'torso_fat': 'Torso fat',
+         'stomach': 'Stomach', 'subcutaneous_fat': 'SAT', 'thyroid_gland': 'Thyroid', 'torso_fat': 'VAT',
          'vertebrae': 'Vertebrae'}
 DASH = (0, (2.5, 1.2))
 

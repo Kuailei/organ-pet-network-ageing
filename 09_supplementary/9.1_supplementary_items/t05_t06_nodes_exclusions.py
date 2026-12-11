@@ -1,4 +1,4 @@
-"""Supplementary Table 11 (network nodes; formerly 5) and Supplementary Table 13 (formerly 6A; the screening rules and EX results, formerly 6B,C, now go to checks/; excluded and flagged scans; no identifiers)."""
+"""Supplementary Table 12 (network nodes; formerly 5) and Supplementary Table 14 (formerly 6A; S11 and S13 until 2026-12-09; the screening rules and EX results, formerly 6B,C, now go to checks/; excluded and flagged scans; no identifiers)."""
 from sstyle import *
 
 # ---------------- Table 5. Nodes. Class names verified against totalsegmentator.map_to_binary.class_map.
@@ -28,7 +28,7 @@ t5 = pd.DataFrame([{'Node': LABEL[o], 'Structures': ct[o].split(' (')[0].replace
                     'PET/CT, test–retest, HFrEF and NICMS: TotalSegmentator CT class (ID)': ct[o],
                     'PET/MRI Dixon fat fraction: TotalSegmentator MR class (ID)': mr[o],
                     'Note': note.get(o, '')} for o in ORGANS])
-t5.to_csv(TAB / 'Table_S11.csv', index=False)
+t5.to_csv(TAB / 'Table_S12.csv', index=False)
 
 # ---------------- Table 6. Excluded and flagged scans
 reason_en = {
@@ -42,7 +42,7 @@ reason_en = {
     '双肺多发 FDG 高摄取病变': 'Multiple FDG-avid pulmonary lesions',
 }
 SHORT = {'C1': 'extreme global uptake', 'C2': 'discordant activity per kg and uptake', 'C3': 'glucose > 11.1 mmol/L',
-         'C4': 'missing PET series or dose data', 'C6': 'deviating July–September 2023 period'}   # rule names for Table S13
+         'C4': 'missing PET series or dose data', 'C6': 'deviating July–September 2023 period'}   # rule names for Table S14
 e7 = pd.read_csv(AGE / 'sensitivity_extreme_scans/exclusion_lists/E7.csv')
 fl = pd.read_csv(SE / '01_screening/flagged_subjects.csv')
 e7 = e7.merge(fl[['PID', 'scan_date_iso', 'criteria', 'is_ref']], on='PID', how='left')
@@ -53,7 +53,7 @@ t6a = pd.DataFrame({'Scan': [f'E{i + 1}' for i in range(len(e7))],
                         lambda c: '; '.join(SHORT[x] for x in c.split(';') if x) or 'none'),
                     'Young reference member': e7.is_ref.map({True: 'yes', False: 'no'}).fillna('no')})
 assert t6a['Reason (review of whole-body MIP with organ masks)'].notna().all()
-t6a.to_csv(TAB / 'Table_S13.csv', index=False)
+t6a.to_csv(TAB / 'Table_S14.csv', index=False)
 
 rule = {'C1': 'Global uptake (weighted median SUV of the 15 organs) < 0.5th or > 99.5th percentile',
         'C2': 'Injected activity per kg < 1st percentile with global uptake > 99th percentile, or the reverse',
@@ -75,7 +75,7 @@ summ = pd.DataFrame([
     {'Rule': 'EX', 'Definition': 'Excluded in the EX sensitivity sample (any of C1–C4, C6)', 'Cohort': 'PET/CT',
      'Scans meeting the rule': int(fl[(fl.cohort == 'PETCT') & fl.in_EX].shape[0]), 'of which among the 7 excluded scans': 0}])
 t6b = pd.concat([t6b, summ], ignore_index=True)
-t6b.to_csv(CHK / 'ex_screening_rules.csv', index=False)   # formerly Table S14/6B; dropped from the tables 2026-12-07
+t6b.to_csv(CHK / 'ex_screening_rules.csv', index=False)   # formerly Table 6B (S14 before 2026-12-07 renumbering); dropped from the tables 2026-12-07
 
 # ---- Table 6C: results in the EX sample (replaces the former Supplementary Fig. 1, 2026-12-07)
 from scipy import stats
@@ -112,7 +112,7 @@ t6c = pd.DataFrame([
     {'Result': 'Residual co-ageing, pairs with q < 0.05', 'Primary sample': nsig(cc, 'q_fdr_e7'), 'EX sample': nsig(cc, 'q_fdr_ex'), 'Agreement': ''},
     {'Result': 'Residual co-ageing ρ of the 105 organ pairs', 'Primary sample': f"median {cc.r_e7.median():.2f}",
      'EX sample': f"median {cc.r_ex.median():.2f}", 'Agreement': 'Spearman ρ = ' + f2(stats.spearmanr(cc.r_e7, cc.r_ex)[0])}])
-t6c.to_csv(CHK / 'ex_sample_results.csv', index=False)    # formerly Table S15/6C; dropped from the tables 2026-12-07
+t6c.to_csv(CHK / 'ex_sample_results.csv', index=False)    # formerly Table 6C (S15 before 2026-12-07 renumbering); dropped from the tables 2026-12-07
 
 pd.set_option('display.width', 250); pd.set_option('display.max_colwidth', 90)
 print(t5.to_string()); print(t6a.to_string()); print(t6b.to_string()); print(t6c.to_string())

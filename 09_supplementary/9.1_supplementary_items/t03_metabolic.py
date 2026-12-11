@@ -1,4 +1,4 @@
-"""Supplementary Tables 5–7 (formerly 3B, 3A, 3C). Metabolic indices and the healthy-ageing direction (healthy PET/CT, n = 217).
+"""Supplementary Tables 6–8 (formerly 3B, 3A, 3C; S5–S7 until 2026-12-09). Metabolic indices and the healthy-ageing direction (healthy PET/CT, n = 217).
 
 Reads figure5_bmi_hf/metabolic_upstream/results (2,000 subject bootstraps, 4,999 organ-label permutations).
 Cosines on the 78-edge direction (A78, used in Fig. 5d) are recomputed here from the stored effect vectors.
@@ -68,7 +68,7 @@ for a, g in sn.groupby('analysis', sort=False):
                      f'{100 * g.loc["expl_met", "est"]:.0f}% ({100 * g.loc["expl_met", "lo"]:.0f} to {100 * g.loc["expl_met", "hi"]:.0f}%)'})
 tC = pd.DataFrame(rows)
 
-for k, t in zip([6, 5, 7], [tA, tB, tC]):          # Table S6 = former 3A, S5 = 3B (cited first in the text), S7 = 3C
+for k, t in zip([7, 6, 8], [tA, tB, tC]):          # Table S7 = former 3A, S6 = 3B (cited first in the text), S8 = 3C
     t.to_csv(TAB / f'Table_S{k}.csv', index=False)
 pd.set_option('display.width', 250); pd.set_option('display.max_columns', 20)
 print(tA.to_string()); print(tB.to_string()); print(tC.to_string())

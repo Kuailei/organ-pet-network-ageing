@@ -19,7 +19,7 @@ No data are included. Patient-derived images and tables cannot be shared (see Da
 02_individual_networks/            2.1_petmri  2.2_petct  2.3_test_retest  2.4_hfref  2.5_hfref_resegmentation  2.6_nicms
 03_scan_screening_and_exclusion/   3.1_global_uptake  3.2_technical_covariates_and_extreme_scans
 04_Figure1_edge_age_effects/       4.1_edge_gam  4.2_network_tables  4.3_rerun_without_extreme_scans  4.4_figure1
-05_Figure2_organ_coageing/         5.1_organ_scores  5.2_coageing  5.3_figure2
+05_Figure2_organ_coageing/         5.1_organ_scores  5.2_coageing  5.3_figure2  5.4_bloodpool_adjustment
 06_Figure3_fat_and_prediction/     6.1_metrics_and_fatlike_fraction  6.2_organ_fat  6.3_age_prediction  6.4_panel_a_example  6.5_figure3
 07_Figure4_blood_pool_and_GTEx/    7.1_shift_function  7.2_blood_pool  7.3_gtex_sample_list  7.4_gtex_muscle  7.5_gtex_spleen  7.6_figure4
 08_Figure5_obesity_metabolic_HF/   8.1_bmi_ageing_axis_score  8.2_metabolic_markers  8.3_hf_clinical_measures  8.4_hfref_vs_nicms
@@ -48,7 +48,7 @@ Each analysis writes into a run folder named by a hash of its configuration (`ru
   - 70 PET/MRI participants (50 for calibration, 20 for validation);
   - K = 1,000–5,000;
   - run folder `spatial_compression_results/pilot_f9a6df635d79`.
-  - Feeds Supplementary Fig. 8 and Supplementary Table 12 (9.1: `f08_compression.py`, `t07_compression.py`).
+  - Feeds Supplementary Fig. 8 and Supplementary Table 13 (9.1: `f08_compression.py`, `t07_compression.py`).
   - The optional cross-check against the reference implementation of Labarthe et al. loads that code from its own location; it is not redistributed here.
 
 ### 2. Individual networks — `02_individual_networks/`
@@ -95,7 +95,7 @@ The energy distance between the weighted SUV distributions of two organs gives W
 - **3.2_technical_covariates_and_extreme_scans**:
   - `s02_tech_covariates.py` reads injected activity, uptake time and glucose from DICOM;
   - `s03_extreme_scans.py` flags any organ residual > 10 SD from the age-, sex- and BMI-adjusted organ GAM, and draws maximum-intensity projections for review.
-  - The seven excluded scans are listed in `se_common.py` (4.3; Supplementary Table 13).
+  - The seven excluded scans are listed in `se_common.py` (4.3; Supplementary Table 14).
   - The EX rules are applied in `s01_screening.py` (4.3).
 
 ### 4. Figure 1 — edge age effects and replication — `04_Figure1_edge_age_effects/`
@@ -122,6 +122,7 @@ The energy distance between the weighted SUV distributions of two organs gives W
 - **5.3_figure2**:
   - `make_fig2d_reference_change.py` writes the panel d table and must run first;
   - `make_figure2.py` draws Fig. 2a–f and computes the Spearman co-ageing matrix, 4,999 stratified permutations, Benjamini–Hochberg q and the PET/CT QAP test.
+- **5.4_bloodpool_adjustment** — `c01_bloodpool_coaging.py` (Supplementary Table 2): refits the organ-score GAMs with log aortic or caval blood-pool SUV (linear or spline), the acquisition factors, or both, and repeats the residual co-ageing inference (4,999 stratified permutations, Spearman), in the main sample and with `R3C_SAMPLE=EX` in sample EX. It reuses `b_gam.R` and `b_common.py` from 3.2.
 
 ### 6. Figure 3 — organ fat and age prediction — `06_Figure3_fat_and_prediction/`
 - **6.1_metrics_and_fatlike_fraction** — run `937f8570af28`, driver `run_all.sh`:
@@ -132,7 +133,7 @@ The energy distance between the weighted SUV distributions of two organs gives W
   - `s02_hu.py`: CT fat index;
   - `s03_qc.py`: fat–water swap QC (Supplementary Fig. 9);
   - `s04_desc.py`: organ-fat age effects (Fig. 3b);
-  - `s05_mediation.py`: fat-adjusted edge effects and partial correlations (Fig. 3d; Supplementary Tables 2–4).
+  - `s05_mediation.py`: fat-adjusted edge effects and partial correlations (Fig. 3d; Supplementary Tables 3–5).
 - **6.3_age_prediction** — run `023f3d1b967b`:
   - `s00`–`s03`, `s12`–`s14`: feature sets from the networks, organ scores and radiomic baselines;
   - `s16_noEX_summary.py` with `R16_MODEL=lasso`: Lasso age prediction in nested cross-validation (10 outer folds × 5 repeats; corrected resampled t test) → Fig. 3e.
@@ -176,13 +177,13 @@ The ageing direction A comes from 4.3 (`03_R5/E7/02_age_axis/frozen_age_axis.csv
 - **8.1_bmi_ageing_axis_score** (Fig. 5a):
   - `extract_R5_boot.R` → `partA_reuse.py`: the A78 axis, BMI compass points and organ contributions;
   - `run_partA.R` (launched by `run_partA_rest*.sh`) → `partA_summarize.py`: the ageing-axis score sᵢ by BMI.
-- **8.2_metabolic_markers** — `01_inputs.py` → `02_models.R` → `03_summarise.R` (Fig. 5b,c; Supplementary Tables 5–7):
+- **8.2_metabolic_markers** — `01_inputs.py` → `02_models.R` → `03_summarise.R` (Fig. 5b,c; Supplementary Tables 6–8):
   - the BMI projection with and without CT fat indices and metabolic indices;
   - the projection of each index.
 - **8.3_hf_clinical_measures** — `01_hu.py`, `02_bloodpool.py`, `03_clinical.py`, `04_models.py`, `06_posthoc_uptake.py`: HF clinical, CT and blood-pool measures.
 - **8.4_hfref_vs_nicms** — `05_healthy_norm_for_nicms.R`, `06_cross.py`: HFrEF vs NICMS on A, with bootstrap and QAP (Fig. 5d; Supplementary Fig. 6).
 - **8.5_within_cohort_age_direction** — age effect along A within each cohort (Fig. 5e).
-- **8.6_mace_cox** — MACE Cox models (Fig. 5f; Supplementary Fig. 7; Supplementary Tables 8–10). Runs in this order:
+- **8.6_mace_cox** — MACE Cox models (Fig. 5f; Supplementary Fig. 7; Supplementary Tables 9–11). Runs in this order:
   - `00_clinical_verified.py`;
   - `01_bnp_burden.R`;
   - `02_mi_bnp.R`: multiple imputation, m = 100, Rubin's rules;
@@ -194,7 +195,7 @@ The ageing direction A comes from 4.3 (`03_R5/E7/02_age_axis/frozen_age_axis.csv
 ### 9. Supplementary figures, tables and data — `09_supplementary/`
 - **9.1_supplementary_items** — one script per item. Shared style and paths are in `sstyle.py`:
   - `f01`–`f09`: Supplementary Figs. 1–9;
-  - `t01`–`t07`: Supplementary Tables 1–13;
+  - `t01`–`t08`: Supplementary Tables 1–14 (`t08_coageing_bloodpool.py`: Supplementary Table 2);
   - `d01_supplementary_data.py`: Supplementary Data 1–2;
   - `c01_combine_tables.py`: the combined table files;
   - `t07_compression.py` needs `f08_compression.py` to have run first.

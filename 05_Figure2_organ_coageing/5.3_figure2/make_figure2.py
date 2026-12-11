@@ -53,7 +53,7 @@ ORGANS = ["brain", "spleen", "kidney", "liver", "stomach", "pancreas", "adrenal_
 LABEL = {"brain": "Brain", "spleen": "Spleen", "kidney": "Kidney", "liver": "Liver",
          "stomach": "Stomach", "pancreas": "Pancreas", "adrenal_glands": "Adrenal glands",
          "lung": "Lung", "thyroid_gland": "Thyroid", "intestine": "Intestine",
-         "heart": "Heart", "subcutaneous_fat": "Subcutaneous fat", "torso_fat": "Torso fat",
+         "heart": "Heart", "subcutaneous_fat": "SAT", "torso_fat": "VAT",
          "skeletal_muscle": "Skeletal muscle", "vertebrae": "Vertebrae"}
 
 RED, BLUE, GREY = "#B2182B", "#2166AC", "#BDBDBD"

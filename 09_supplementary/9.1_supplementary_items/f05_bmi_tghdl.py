@@ -50,7 +50,7 @@ for i, k in enumerate(['bmi_mri', 'bmi_ct', 'tg']):
     p = F.ax(14 + i * 44, 9, 32, 32)
     s = t[t.in78]
     p.scatter(s.a[~s.fat], s[k][~s.fat], s=6, c=COLS[k][1], alpha=0.75, lw=0)
-    p.scatter(s.a[s.fat], s[k][s.fat], s=9, facecolors='none', edgecolors=INK, lw=0.6, label='edges with torso fat')
+    p.scatter(s.a[s.fat], s[k][s.fat], s=9, facecolors='none', edgecolors=INK, lw=0.6, label='edges with VAT')
     p.scatter(t.a[~t.in78], t[k][~t.in78], s=5, marker='x', c=GREY, lw=0.5, label='brain/heart edges (not in A78)')
     p.axhline(0, color=GREY, lw=0.5); p.axvline(0, color=GREY, lw=0.5)
     p.set_xlabel('Age effect a, PET/MRI (σ)')

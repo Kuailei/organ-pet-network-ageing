@@ -1,10 +1,10 @@
-"""Combine Tables S1–S13 into the files for submission, as three-line tables (top rule, rule under the header, bottom rule;
+"""Combine Tables S1–S14 into the files for submission, as three-line tables (top rule, rule under the header, bottom rule;
 no vertical or inner lines):
 
   tables/Supplementary_Tables.docx   one table per page, A4 landscape, Times New Roman, title above and note below
-  tables/Supplementary_Tables.xlsx   a Contents sheet and one sheet per table ('Table S1' ... 'Table S13')
+  tables/Supplementary_Tables.xlsx   a Contents sheet and one sheet per table ('Table S1' ... 'Table S14')
 
-Table contents come from tables/Table_S{n}.csv (written by t01–t05). Titles and notes are parsed from the
+Table contents come from tables/Table_S{n}.csv (written by t01–t05, t07, t08). Titles and notes are parsed from the
 '## Supplementary Tables' section of Supplementary_Information.md, so the legends have a single source.
 Supplementary Table n in the manuscript and the SI is Table S{n} here.
 """
@@ -34,7 +34,7 @@ for k in range(0, len(blocks), 3):
     lines = [re.sub(r'\*\*|`', '', ln) for ln in lines]
     LEG[n] = (title, [('bullet', ln[2:]) if ln.startswith('- ') else ('para', ln) for ln in lines])
 NT = len(LEG)
-assert sorted(LEG) == list(range(1, NT + 1)) and NT == 13, sorted(LEG)
+assert sorted(LEG) == list(range(1, NT + 1)) and NT == 14, sorted(LEG)
 assert all((TAB / f'Table_S{n}.csv').exists() for n in LEG)
 
 

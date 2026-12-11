@@ -47,7 +47,7 @@ ORGANS = ['brain', 'spleen', 'kidney', 'liver', 'stomach', 'pancreas', 'adrenal_
           'intestine', 'heart', 'subcutaneous_fat', 'torso_fat', 'skeletal_muscle', 'vertebrae']
 LABEL = {'brain': 'Brain', 'spleen': 'Spleen', 'kidney': 'Kidney', 'liver': 'Liver', 'stomach': 'Stomach',
          'pancreas': 'Pancreas', 'adrenal_glands': 'Adrenal glands', 'lung': 'Lung', 'thyroid_gland': 'Thyroid',
-         'intestine': 'Intestine', 'heart': 'Heart', 'subcutaneous_fat': 'Subcutaneous fat', 'torso_fat': 'Torso fat',
+         'intestine': 'Intestine', 'heart': 'Heart', 'subcutaneous_fat': 'SAT', 'torso_fat': 'VAT',
          'skeletal_muscle': 'Skeletal muscle', 'vertebrae': 'Vertebrae'}
 EDGES = [f'{a}__{b}' for i, a in enumerate(ORGANS) for b in ORGANS[i + 1:]]
 KEY6 = ['pancreas__skeletal_muscle', 'skeletal_muscle__vertebrae', 'pancreas__subcutaneous_fat', 'pancreas__torso_fat',

@@ -1,4 +1,4 @@
-"""Supplementary Tables 8–10 (formerly 4A–C). Age, BNP and MACE in HFrEF (n = 122, 16 MACE). Reads figure5_bmi_hf/two_burden_bnp/results."""
+"""Supplementary Tables 9–11 (formerly 4A–C; S8–S10 until 2026-12-09). Age, BNP and MACE in HFrEF (n = 122, 16 MACE). Reads figure5_bmi_hf/two_burden_bnp/results."""
 from sstyle import *
 
 R = F5 / 'two_burden_bnp/results'
@@ -73,7 +73,7 @@ apparent = mr[mr.display.str.startswith('C (main')].rate_per100py.iloc[0]
 rows.append({'Item': 'Apparent C index, MI main model (mean over imputations)', 'Value': f'{apparent:.3f}'})
 tC = pd.DataFrame(rows)
 
-for k, t in zip([8, 9, 10], [tA, tB, tC]):         # Tables S8–S10 (formerly 4A–C)
+for k, t in zip([9, 10, 11], [tA, tB, tC]):        # Tables S9–S11 (formerly 4A–C)
     t.to_csv(TAB / f'Table_S{k}.csv', index=False)
 pd.set_option('display.width', 250); pd.set_option('display.max_columns', 20); pd.set_option('display.max_colwidth', 70)
 print(tA.to_string()); print(tB.to_string()); print(tC.to_string())

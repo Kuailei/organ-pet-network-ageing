@@ -19,8 +19,8 @@ NAMES = ['brain', 'spleen', 'kidney', 'liver', 'stomach', 'pancreas', 'adrenal_g
          'intestine', 'heart', 'subcutaneous_fat', 'torso_fat', 'skeletal_muscle', 'vertebrae']
 DISPLAY = {'brain': 'Brain', 'spleen': 'Spleen', 'kidney': 'Kidneys', 'liver': 'Liver', 'stomach': 'Stomach',
            'pancreas': 'Pancreas', 'adrenal_glands': 'Adrenal glands', 'lung': 'Lungs', 'thyroid_gland': 'Thyroid',
-           'intestine': 'Intestine', 'heart': 'Heart', 'subcutaneous_fat': 'Subcutaneous fat',
-           'torso_fat': 'Visceral fat', 'skeletal_muscle': 'Skeletal muscle', 'vertebrae': 'Vertebrae'}
+           'intestine': 'Intestine', 'heart': 'Heart', 'subcutaneous_fat': 'SAT',
+           'torso_fat': 'VAT', 'skeletal_muscle': 'Skeletal muscle', 'vertebrae': 'Vertebrae'}
 
 
 class MMFig:
